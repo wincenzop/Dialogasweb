@@ -14,12 +14,12 @@ const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).re
 
   <!-- HERO (header overlaid on the photo) -->
   <section style="position:relative; min-height:920px; background:#2F5560; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; color:#FFFFFF">
-    <img src="/images/fe01e55dbb9e4884e5cae6e30d4d7e91.jpg" alt="Fjordo atspindys vandenyje" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover">
+    <img fetchpriority="high" decoding="async" srcset="/images/fe01e55dbb9e4884e5cae6e30d4d7e91-960.webp 960w, /images/fe01e55dbb9e4884e5cae6e30d4d7e91.webp 1920w" sizes="100vw" src="/images/fe01e55dbb9e4884e5cae6e30d4d7e91.webp" alt="Fjordo atspindys vandenyje" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover">
     <div style="position:absolute; left:0; top:0; width:100%; height:100%; background:linear-gradient(180deg, rgba(14,30,36,0.62) 0%, rgba(14,30,36,0) 24%, rgba(14,30,36,0) 42%, rgba(14,30,36,0.78) 100%)"></div>
 
     <header style="position:relative; width:100%; max-width:1280px; margin:0 auto; padding:28px 40px; box-sizing:border-box; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:20px">
       <a href="/" style="display:flex; align-items:center">
-        <img src="/images/4ffb3deb0ad33fe266f8a5517e4edab7.png" alt="Dialogas – geštaltinės psichoterapijos institutas" style="height:72px; width:auto; filter:brightness(0) invert(1)">
+        <img width="376" height="128" decoding="async" src="/images/4ffb3deb0ad33fe266f8a5517e4edab7.webp" alt="Dialogas – geštaltinės psichoterapijos institutas" style="height:72px; width:auto; filter:brightness(0) invert(1)">
       </a>
       <nav class="nav-full" aria-label="Pagrindinis meniu" style="display:flex; flex-wrap:nowrap; white-space:nowrap; gap:6px 30px; font-size:15px; font-weight:500">
         <a href="/apie-mus/" style="color:#FFFFFF; padding:10px 0">Apie mus</a>
@@ -100,7 +100,7 @@ const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).re
             </div>
             {n.image_url && (
               <div style="flex:1 1 320px; min-width:0; min-height:360px; position:relative; background:#244650; overflow:hidden">
-                <img src={n.image_url} alt={n.title} style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover" />
+                <img loading="lazy" decoding="async" src={n.image_url} alt={n.title} style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover" />
               </div>
             )}
           </article>
@@ -125,9 +125,9 @@ const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).re
 
       <a href="/apie-mus/" style="flex:1 1 320px; min-width:0; color:#1E2B2F; display:block">
         <div style="display:flex; gap:4px; height:300px">
-          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img src="/images/91b4c7719e238ddbc017a362846c274f.jpg" alt="Vitalija Lepeškienė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#CFC7B2; overflow:hidden"><img src="/images/1a4e3486f3f0a952ca6ad9622e3d254e.jpg" alt="Viktoras Keturakis" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img src="/images/503a76e90d1c1a6a2723a991ae4b4b1f.jpg" alt="Anna Tanalska-Dulęba" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img loading="lazy" decoding="async" src="/images/91b4c7719e238ddbc017a362846c274f.webp" alt="Vitalija Lepeškienė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#CFC7B2; overflow:hidden"><img loading="lazy" decoding="async" src="/images/1a4e3486f3f0a952ca6ad9622e3d254e.webp" alt="Viktoras Keturakis" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img loading="lazy" decoding="async" src="/images/503a76e90d1c1a6a2723a991ae4b4b1f.webp" alt="Anna Tanalska-Dulęba" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
         </div>
         <h3 style="margin:24px 0 10px; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:28px">Apie mus</h3>
         <p style="margin:0 0 14px; font-size:15.5px; line-height:1.65; color:#4F5C60">Instituto dalininkai: Vitalija Lepeškienė, Viktoras Keturakis ir Anna Tanalska-Dulęba. Partneris – GATLA.</p>
@@ -147,9 +147,9 @@ const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).re
 
       <a href="/konsultuoja/" style="flex:1 1 320px; min-width:0; color:#1E2B2F; display:block">
         <div style="display:flex; gap:4px; height:300px">
-          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img src="/images/4826071e83a795bf42416d571874fd4b.jpg" alt="Eglė Varevičiūtė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#CFC7B2; overflow:hidden"><img src="/images/e69e7b37d9a22e52d13db18beca1ca73.jpg" alt="Justina Petronė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img src="/images/8cea75bfb8e078e850c9df644c94d58c.jpg" alt="Violeta Katilienė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img loading="lazy" decoding="async" src="/images/4826071e83a795bf42416d571874fd4b.webp" alt="Eglė Varevičiūtė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#CFC7B2; overflow:hidden"><img loading="lazy" decoding="async" src="/images/e69e7b37d9a22e52d13db18beca1ca73.webp" alt="Justina Petronė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+          <div style="flex:1; position:relative; background:#D9D2C0; overflow:hidden"><img loading="lazy" decoding="async" src="/images/8cea75bfb8e078e850c9df644c94d58c.webp" alt="Violeta Katilienė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
         </div>
         <h3 style="margin:24px 0 10px; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:28px">Konsultuoja</h3>
         <p style="margin:0 0 14px; font-size:15.5px; line-height:1.65; color:#4F5C60">Instituto diplomantai, priimantys individualiai, poromis ir grupėse – Vilniuje, Utenoje ir nuotoliu.</p>
@@ -218,11 +218,11 @@ const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).re
         <p style="margin:0">Sąsk. Nr.: LT12 7044 0600 0824 3233</p>
       </div>
       <div style="flex:1 1 220px; min-width:0">
-        <div style="position:relative; height:140px; background:#33454A; overflow:hidden"><img src="/images/0f5ff22c788c458883a78b6a1473a39d.jpg" alt="Rašomoji mašinėlė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+        <div style="position:relative; height:140px; background:#33454A; overflow:hidden"><img loading="lazy" decoding="async" src="/images/0f5ff22c788c458883a78b6a1473a39d.webp" alt="Rašomoji mašinėlė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
         <p style="margin:8px 0 0; font-size:12.5px; color:#A9B6B9">Photo by <a href="https://unsplash.com/@florianklauer" style="color:#E8B79A">Florian Klauer</a> on <a href="https://unsplash.com" style="color:#E8B79A">Unsplash</a></p>
       </div>
     </div>
-    <div style="max-width:1200px; margin:0 auto; padding:0 40px 40px; box-sizing:border-box; font-size:13px; color:#A9B6B9">Copyright © 2026 Geštaltinės psichoterapijos institutas Dialogas</div>
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px 40px; box-sizing:border-box; font-size:13px; color:#A9B6B9">Copyright © 2026 Geštaltinės psichoterapijos institutas Dialogas · <a href="/privatumas/" style="color:#E8B79A">Privatumo politika</a></div>
   </footer>
 
 </div>
