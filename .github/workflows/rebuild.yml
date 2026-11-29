@@ -1,0 +1,11 @@
+name: Hourly rebuild
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      # Add NETLIFY_BUILD_HOOK (or VERCEL_DEPLOY_HOOK) in repo Settings -> Secrets
+      - run: curl -fsS -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"

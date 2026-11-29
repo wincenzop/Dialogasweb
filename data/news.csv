@@ -1,4 +1,7 @@
-title,text,image_url,link,start_date,end_date,active
-Nauja grupė prasideda gruodį,Registracija atidaryta iki gruodžio 10 d.,/images/placeholder.svg,/kontaktai,2026-11-01,2026-12-10,TRUE
-Atostogų grafikas,Švenčių metu konsultacijos vyks sutrumpintu grafiku.,/images/placeholder.svg,,2026-12-15,2027-01-08,TRUE
-Senos naujienos,Šis įrašas jau pasibaigęs ir nerodomas.,/images/placeholder.svg,,2026-01-01,2026-02-01,TRUE
+kicker,title,subtitle,text,image_url,link,link_label,link2,link2_label,start_date,end_date,active
+2026 m. gruodžio 5–6 d. · Vilnius · Seminaras anglų kalba,A Couple of Individuals: Embodied Relational Practice in Psychotherapy,A 2-Day Intensive Training in the Resnick Model of Relationship Therapy,"Lecturer: Daniel Kelley-Petersen, MAEd, LMHC, LPC, NCC – Gestalt therapist and supervisor, private practice in Seattle, affiliate faculty at Seattle University, GATSEA faculty.
+Time: 9:00 AM–5:30 PM · conducted in English, without translation.
+Fee: € 310 until September 30, 2026 · € 330 from October 1, 2026",,https://forms.gle/EBkN6DErsdDmcGXs8,Registration,https://dialogas.net/naujienos,"Full description, live demonstrations",2026-01-01,2026-12-06,TRUE
+Absolventai,Sveikiname GP6 grupės studentus!,,Sveikinam GP6 grupės studentus baigus 4 metų studijas! Tai ir profesinis ir asmeninis augimas formuojant geštaltinio psichoterapeuto laikyseną bei įgūdžius!,/images/d5770256cbd125f7409f24cb6727ab78.jpg,,,,,2024-05-16,,TRUE
+Nauja grupė · 2027 m. pradžia,Geštaltinės psichoterapijos studijų 9 grupė,,"Nauja grupė renkama kas dvejus metus. Įvadinis seminaras – 2027 m. sausio 28–29 d., Viktoras Keturakis. Pirmasis etapas trunka vienerius metus, jame vyks 8 savaitgaliniai seminarai po 16 val.
+Aplikuoti: info@dialogas.net",,/studijos/,Studijų programa ir grafikas,,,2026-01-01,,TRUE

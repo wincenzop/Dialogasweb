@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import helmet from '../styles/konsultuoja.helmet.html?raw';
+const I = (id: string) => '/images/' + id + '.jpg';
+const tints = ['#D9D2C0', '#CFC7B2'];
+const POS: Record<string, string> = { 'Eglė Lukinaitė-Vaičiurgienė': '38% 30%', 'Tomas Knabikas': '56% 30%', 'Vincas Latakas': '50% 28%', 'Violeta Katilienė': '50% 20%', 'Svetlana Volujevič': '50% 25%' };
+const raw: { name: string; photo?: string; text: string; where: string; email: string; phone: string; web?: string; webHref?: string }[] = [
+  { name: 'Akvilė Stunžėnaitė', photo: I('59b1e63947c77af6f4c35a0413098986'), text: 'Tikiu, kad santykis gydo. Aš juo mėgaujuosi, nes per santykį su klientu randu ir dalelę savęs. Terapijoje ieškau būdų dialogiškumui ir atviram kontaktui. Susitikime.', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'akvile.terapija@gmail.com', phone: '+370 645 29736' },
+  { name: 'Severija Tarailienė', photo: I('30a49ad9120c7fe0a9e6d42c860254ad'), text: '', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'severija@gmail.com', phone: '+370 674 38305', web: 'www.taptisavimi.lt', webHref: 'http://www.taptisavimi.lt' },
+  { name: 'Vincas Latakas', photo: I('16b39b20fccc2c911b8cb6d9455754d8'), text: 'Dirbu individualiai ir su poromis.', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'vincas@latakas.eu', phone: '+370 616 77583', web: 'www.latakas.eu', webHref: 'https://latakas.eu/vincas/' },
+  { name: 'Elona Berniūnienė', photo: I('dd6e332cff0c48544e7ec9803109f43e'), text: '', where: 'Konsultacijos gyvai Utenoje ir nuotoliu.', email: 'elonaber@gmail.com', phone: '+370 686 88728' },
+  { name: 'Svetlana Volujevič', photo: I('bac7376c1c37a3c06119c898900d9d4e'), text: 'Psichoterapinio darbo sritys: priklausomybės, trauminės patirtys, krizės, tarpasmeninių santykių ir santykio su savimi sunkumai, savęs pažinimas, priėmimas, nepagydomos ligos (diagnozės) priėmimas, susigyvenimas su ja.', where: 'Konsultuoju gyvai Vilniuje.', email: 'svetlana.volujevic@gmail.com', phone: '+370 699 64931' },
+  { name: 'Aušra Stumbrytė', photo: I('6476ac8aca1f45a5ada39d98ec2e2484'), text: '', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'stumbryte.ausra@gmail.com', phone: '+370 623 79611' },
+  { name: 'Eglė Varevičiūtė', photo: I('4826071e83a795bf42416d571874fd4b'), text: '', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'egle.vareviciute@gmail.com', phone: '+370 699 20322' },
+  { name: 'Justina Petronė', photo: I('e69e7b37d9a22e52d13db18beca1ca73'), text: 'Kviečiu kreiptis asmeninei psichoterapijai, poros psichoterapijai arba dalyvauti psichoterapinėje grupėje.', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'justina.petrone@gmail.com', phone: '+370 682 68043' },
+  { name: 'Violeta Katilienė', photo: I('8cea75bfb8e078e850c9df644c94d58c'), text: 'Teikiu individualias konsultacijas asmenims nuo 16 metų.\nDomėjimosi sritys – tarpasmeniniai santykiai, kriziniai išgyvenimai, valgymo sutrikimai.', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'violetos78@gmail.com', phone: '+370 615 21051' },
+  { name: 'Gintė Jasienė', photo: I('37cbe3406fd24037229764232344af45'), text: 'Kviečiu kreiptis individualiai psichoterapijai Vilniuje.', where: '', email: 'ginteja@gmail.com', phone: '+370 652 20927' },
+  { name: 'Augustas Čičelis', photo: I('32db9a129426a024c7b32254d4ea6aa6'), text: '', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 'augustas@isgirsti.lt', phone: '+370 684 12216' },
+  { name: 'Tomas Knabikas', photo: I('4f8e97bb34a3450cdf0727b14e748b60'), text: '', where: 'Konsultuoju gyvai Vilniuje ir nuotoliu.', email: 't.knabikas@gmail.com', phone: '+370 602 09276' },
+  { name: 'Eglė Lukinaitė-Vaičiurgienė', photo: I('79a73a083e7659d265535d55371866ac'), text: 'Kviečiu kreiptis individualiai psichoterapijai Vilniuje ir nuotoliu.', where: '', email: 'info@rysyje.lt', phone: '+370 684 09704' },
+  { name: 'Greta Girdenė', photo: I('d8196a64fdea0f05f93531b3c866f609'), text: 'Susitikime individualiai psichoterapijai Vilniuje, gyvai ir nuotoliu.', where: '', email: 'greta.girdene@outlook.com', phone: '+370 618 38945' },
+];
+const people = raw.map((r, i) => {
+  const parts = r.name.split(' ');
+  return { ...r, photo: r.photo || '', web: r.web || '', webHref: r.webHref || '', pos: POS[r.name] || '50% 18%', initials: parts[0][0] + parts[parts.length - 1][0], tint: tints[i % 2] };
+});
+---
+<Base title="Dialogas – konsultuoja">
+<Fragment slot="head" set:html={helmet} />
+
+
+<div style="background:#F5F1E8; width:100%; box-sizing:border-box">
+
+  <header style="max-width:1200px; margin:0 auto; padding:24px 40px; box-sizing:border-box; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:20px">
+    <a href="/" style="display:flex; align-items:center; gap:12px; color:#1E2B2F">
+      <img src="/images/4ffb3deb0ad33fe266f8a5517e4edab7.png" alt="Dialogas – geštaltinės psichoterapijos institutas" style="height:64px; width:auto">
+    </a>
+    <nav class="nav-full" aria-label="Pagrindinis meniu" style="display:flex; flex-wrap:nowrap; white-space:nowrap; gap:6px 30px; font-size:15px; font-weight:500">
+      <a href="/apie-mus/" style="color:#1E2B2F; padding:10px 0">Apie mus</a>
+      <a href="/studijos/" style="color:#1E2B2F; padding:10px 0">Studijos</a>
+      <a href="/konsultuoja/" style="color:#9C4F2B; padding:10px 0; border-bottom:2px solid #9C4F2B">Konsultuoja</a>
+      <a href="/skaitiniai/" style="color:#1E2B2F; padding:10px 0">Skaitiniai</a>
+      <a href="#kontaktai" style="color:#1E2B2F; padding:10px 0">Kontaktai</a>
+    </nav>
+      <details class="nav-burger" style="position:relative">
+        <summary aria-label="Atidaryti meniu" style="list-style:none; cursor:pointer; width:48px; height:48px; display:flex; align-items:center; justify-content:center; color:#1E2B2F">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20"/></svg>
+        </summary>
+        <div style="position:absolute; right:0; top:52px; min-width:230px; background:#F5F1E8; box-shadow:0 12px 32px rgba(0,0,0,0.25); padding:8px 0; z-index:20"><a href="/apie-mus/" style="display:block; padding:14px 22px; color:#1E2B2F; font-size:16px; font-weight:500">Apie mus</a><a href="/studijos/" style="display:block; padding:14px 22px; color:#1E2B2F; font-size:16px; font-weight:500">Studijos</a><a href="/konsultuoja/" style="display:block; padding:14px 22px; color:#9C4F2B; font-size:16px; font-weight:500">Konsultuoja</a><a href="/skaitiniai/" style="display:block; padding:14px 22px; color:#1E2B2F; font-size:16px; font-weight:500">Skaitiniai</a><a href="#kontaktai" style="display:block; padding:14px 22px; color:#1E2B2F; font-size:16px; font-weight:500">Kontaktai</a></div>
+      </details>
+  </header>
+
+  <section style="max-width:1200px; margin:0 auto; padding:64px 40px 48px; box-sizing:border-box; border-top:1px solid #1E2B2F; display:flex; flex-wrap:wrap; gap:48px; align-items:flex-end">
+    <div style="flex:1 1 420px; min-width:0">
+      <p style="margin:0 0 14px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#9C4F2B">Konsultuoja</p>
+      <h1 style="margin:0; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:52px; line-height:1.08">Mūsų diplomantai</h1>
+    </div>
+    <p style="flex:1 1 360px; min-width:0; margin:0; font-size:17px; line-height:1.7; color:#2E3B3F">Geštaltinės psichoterapijos instituto absolventai, priimantys individualiai, poromis ir grupėse – gyvai ir nuotoliu.</p>
+  </section>
+
+  <section style="max-width:1200px; margin:0 auto; padding:16px 40px 96px; box-sizing:border-box">
+    <div style="display:flex; flex-wrap:wrap; gap:24px 32px">
+      {people.map((p) => (
+        <article style="flex:1 1 320px; max-width:372px; min-width:0; background:#FBF9F3; border:1px solid #E2DBC8; display:flex; flex-direction:column">
+          <div style={`position:relative; width:100%; aspect-ratio:4/5; background:${p.tint}; overflow:hidden`}>
+            {p.photo ? (
+              <img src={p.photo} alt={p.name} loading="lazy" style={`position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:${p.pos}`} />
+            ) : (
+              <div style="position:absolute; left:0; top:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Newsreader',Georgia,serif; font-size:64px; color:#8A8369">{p.initials}</div>
+            )}
+          </div>
+          <div style="padding:24px; display:flex; flex-direction:column; gap:12px; flex:1">
+            <h2 style="margin:0; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:26px; line-height:1.2">{p.name}</h2>
+            <p style="margin:0; font-size:15px; line-height:1.65; color:#2E3B3F; white-space:pre-line">{p.text}</p>
+            <p style="margin:0; font-size:14px; line-height:1.55; color:#4F5C60; white-space:pre-line">{p.where}</p>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #E2DBC8; font-size:14px; line-height:1.7; word-break:break-word">
+              <a href={'mailto:' + p.email}>{p.email}</a><br />
+              <span style="color:#2E3B3F">{p.phone}</span>
+              {p.web && (<><br /><a href={p.webHref}>{p.web}</a></>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <footer id="kontaktai" style="background:#1E2B2F; color:#F5F1E8">
+    <div style="max-width:1200px; margin:0 auto; padding:72px 40px 32px; box-sizing:border-box; display:flex; flex-wrap:wrap; gap:48px">
+      <div style="flex:1.4 1 360px; min-width:0">
+        <p style="margin:0 0 14px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#E8B79A">Kontaktai</p>
+        <h2 style="margin:0 0 20px; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:34px; line-height:1.2">Seminarai vyksta Vilniuje</h2>
+        <p style="margin:0 0 20px; font-size:16px; line-height:1.65; color:#C9D2D4">Tikslų adresą pranešame kvietime.</p>
+        <a href="mailto:info@dialogas.net" style="color:#F5F1E8; font-size:20px; font-weight:500; text-decoration:underline">info@dialogas.net</a>
+      </div>
+      <div style="flex:1 1 300px; min-width:0; font-size:15px; line-height:1.8; color:#C9D2D4">
+        <p style="margin:0">MB Geštaltinės psichoterapijos institutas DIALOGAS</p>
+        <p style="margin:0">Kodas: 302752467</p>
+        <p style="margin:0">AB SEB bankas, kodas: 70440</p>
+        <p style="margin:0">Sąsk. Nr.: LT12 7044 0600 0824 3233</p>
+      </div>
+      <div style="flex:1 1 220px; min-width:0">
+        <div style="position:relative; height:140px; background:#33454A; overflow:hidden"><img src="/images/0f5ff22c788c458883a78b6a1473a39d.jpg" alt="Rašomoji mašinėlė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+        <p style="margin:8px 0 0; font-size:12.5px; color:#A9B6B9">Photo by <a href="https://unsplash.com/@florianklauer" style="color:#E8B79A">Florian Klauer</a> on <a href="https://unsplash.com" style="color:#E8B79A">Unsplash</a></p>
+      </div>
+    </div>
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px 40px; box-sizing:border-box; font-size:13px; color:#A9B6B9">Copyright © 2026 Geštaltinės psichoterapijos institutas Dialogas</div>
+  </footer>
+
+</div>
+
+
+</Base>

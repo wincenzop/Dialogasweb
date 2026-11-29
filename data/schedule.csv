@@ -1,4 +1,26 @@
-day,time,therapist,type,status
-Pirmadienis,18:00-19:30,Vincas,Gestalt grupė,Yra vietų
-Trečiadienis,17:30-19:00,Vincas,Egzistencinė grupė,Vietų nėra
-Penktadienis,10:00-11:30,Kolega,Porų terapija (įvadinė),Yra vietų
+group,stage,num,start_date,end_date,time,seminar,leaders,note
+9,1 metai · I etapas,1,2027-01-28,2027-01-29,,Įvadinis seminaras,Viktoras Keturakis,
+9,1 metai · I etapas,2,2027-02-26,2027-02-28,,Introjektai,Vitalija Lepeškienė,
+9,1 metai · I etapas,3,2027-04-09,2027-04-10,,Grupės procesas,"Justina Petronė, Vincas Latakas",
+8,2 metai · II etapas,1,2026-08-28,2026-08-29,,Kontaktas,Viktoras Keturakis,
+8,2 metai · II etapas,T,2026-09-02,2026-09-02,17:30–20:45,Teorinis seminaras. Geštaltinės terapijos kilmė ir trumpa istorija,C. Bowman (JAV),"nuotoliu, anglų k."
+8,2 metai · II etapas,T,2026-09-10,2026-09-10,17:30–20:45,Teorinis seminaras. Fenomenologinė asmenybės teorija,V. Lepeškienė,
+8,2 metai · II etapas,2,2026-09-23,2026-09-24,,Pre-kontaktas,Jay Levin (JAV),
+8,2 metai · II etapas,T,2026-10-14,2026-10-14,17:30–21:00,Teorinis seminaras. Lauko teorija,"Helen Kennedy (Škotija, JK)",nuotoliu
+8,2 metai · II etapas,3,2026-11-10,2026-11-11,,Darbas su kūnu geštaltinėje psichoterapijoje,"Helen Kennedy (Škotija, JK)",
+8,2 metai · II etapas,4,2026-11-21,2026-11-22,,Organizmo savireguliacija,Kristen Myers (JAV),
+8,2 metai · II etapas,T,2026-11-26,2026-11-26,17:00–20:30,Teorinis seminaras. Self geštaltinėje psichoterapijoje,V. Keturakis,nuotoliu
+8,2 metai · II etapas,5,2027-01-08,2027-01-10,,Dialogas,Vitalija Lepeškienė,
+8,2 metai · II etapas,6,2027-02-13,2027-02-14,,Fenomenologija,Anna Tanalska-Dulęba (Lenkija),
+8,2 metai · II etapas,7,2027-03-05,2027-03-07,,Lauko teorija,Vitalija Lepeškienė,
+8,2 metai · II etapas,8,2027-04-24,2027-04-30,,Išvažiuojamasis seminaras,"Žiogelis Sodyba, Rokiškio raj.",
+8,2 metai · II etapas,9,2027-05-28,2027-05-29,,Paradoksali pokyčių teorija,Viktoras Keturakis,
+7,4 metai · II etapas,1,2026-09-27,2026-09-28,,Netektis ir gedėjimas,Jay Levin (JAV),
+7,4 metai · II etapas,2,2026-10-23,2026-10-25,,Charakterio sutrikimai,Vitalija Lepeškienė,
+7,4 metai · II etapas,3,2026-11-14,2026-11-15,,Darbas su sapnais geštaltinėje psichoterapijoje,"Helen Kennedy (Škotija, JK)",
+7,4 metai · II etapas,4,2026-11-27,2026-11-28,,Self procesas,Viktoras Keturakis,
+7,4 metai · II etapas,5,2027-01-15,2027-01-17,,Perkėlimas ir kontrperkėlimas,Svetlana Volujevič ir Akvilė Stunžėnaitė,
+7,4 metai · II etapas,6,2027-03-12,2027-03-14,,Darbas su trauma,Lana Hrgovan (Kroatija),
+7,4 metai · II etapas,7,2027-04-03,2027-04-04,,Supervizijos,Anna Tanalska-Dulęba (Lenkija),
+7,4 metai · II etapas,8,2027-04-24,2027-04-30,,Išvažiuojamasis seminaras,"Žiogelis Sodyba, Rokiškio raj.",
+7,4 metai · II etapas,9,2027-06-12,2027-06-13,,Baigiamasis seminaras,Anna Tanalska-Dulęba (Lenkija) ir Vitalija Lepeškienė,
