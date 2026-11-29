@@ -1,0 +1,32 @@
+---
+const { title = 'Dialogas', description = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <!-- PREVIEW ONLY: remove before launch -->
+    <meta name="robots" content="noindex" />
+    <style is:global>
+      :root { --bg:#faf8f4; --fg:#22302a; --muted:#5c6b64; --accent:#3f6b57; --card:#fff; --line:#e3ded4; }
+      * { box-sizing: border-box; }
+      body { margin:0; font:17px/1.6 Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--fg); }
+      header, main, footer { max-width: 960px; margin: 0 auto; padding: 1rem; }
+      header { display:flex; justify-content:space-between; align-items:center; }
+      header a { color:var(--fg); text-decoration:none; margin-left:1rem; }
+      h1,h2 { font-weight: 600; line-height:1.2; }
+      footer { color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); margin-top:3rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Dialogas</strong>
+      <nav><a href="/">Pradžia</a><a href="/#grafikas">Grafikas</a></nav>
+    </header>
+    <slot />
+    <footer>© Dialogas · Vilnius</footer>
+  </body>
+</html>

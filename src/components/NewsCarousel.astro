@@ -1,0 +1,52 @@
+---
+import type { News } from '../lib/sheet';
+const { items } = Astro.props as { items: News[] };
+---
+{items.length > 0 && (
+  <section class="carousel" aria-label="Naujienos">
+    <div class="track" id="track">
+      {items.map((n) => (
+        <article class="slide">
+          {n.image_url && <img src={n.image_url} alt="" loading="lazy" />}
+          <div class="body">
+            <h2>{n.title}</h2>
+            <p>{n.text}</p>
+            {n.link && <a href={n.link}>Plačiau →</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+    {items.length > 1 && (
+      <div class="ctrl">
+        <button id="prev" aria-label="Atgal">←</button>
+        <button id="next" aria-label="Pirmyn">→</button>
+      </div>
+    )}
+  </section>
+)}
+<style>
+  .carousel { position: relative; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1rem; scrollbar-width:none; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:grid; grid-template-columns: 1fr 1fr; }
+  .slide img { width:100%; height:100%; object-fit:cover; min-height:200px; }
+  .body { padding:1.5rem; }
+  .body a { color:var(--accent); }
+  .ctrl { display:flex; gap:.5rem; justify-content:flex-end; margin-top:.5rem; }
+  .ctrl button { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:.3rem .8rem; cursor:pointer; font-size:1rem; }
+  @media (max-width:640px) { .slide { grid-template-columns:1fr; } }
+</style>
+<script>
+  const t = document.getElementById('track');
+  if (t) {
+    const step = () => t.clientWidth + 16;
+    document.getElementById('prev')?.addEventListener('click', () => t.scrollBy({ left: -step(), behavior: 'smooth' }));
+    document.getElementById('next')?.addEventListener('click', () => t.scrollBy({ left: step(), behavior: 'smooth' }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && t.children.length > 1) {
+      setInterval(() => {
+        const end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+        end ? t.scrollTo({ left: 0, behavior: 'smooth' }) : t.scrollBy({ left: step(), behavior: 'smooth' });
+      }, 7000);
+    }
+  }
+</script>

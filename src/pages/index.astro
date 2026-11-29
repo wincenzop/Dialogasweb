@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsCarousel from '../components/NewsCarousel.astro';
+import Schedule from '../components/Schedule.astro';
+import { getNews, getSchedule } from '../lib/sheet';
+const [news, schedule] = await Promise.all([getNews(), getSchedule()]);
+const updated = new Date().toLocaleString('lt-LT', { timeZone: 'Europe/Vilnius', dateStyle: 'medium', timeStyle: 'short' });
+---
+<Base title="Dialogas" description="Psichoterapija Vilniuje: gestalt ir egzistencinis požiūris.">
+  <main>
+    <h1>Dialogas</h1>
+    <NewsCarousel items={news} />
+    <h2 id="grafikas">Grafikas</h2>
+    <Schedule rows={schedule} />
+    <p style="color:var(--muted);font-size:.85rem">Atnaujinta: {updated}</p>
+  </main>
+</Base>
