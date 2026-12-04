@@ -156,23 +156,23 @@ for (const r of rows) {
     <div style="max-width:1200px; margin:0 auto; padding:56px 40px 80px; box-sizing:border-box; display:flex; flex-direction:column; gap:64px">
       {groups.map((g) => (
         <div>
-          <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding-bottom:16px; border-bottom:2px solid #1E2B2F">
+          <div class="sg-head" style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 24px; padding-bottom:16px; border-bottom:2px solid #1E2B2F">
             <h3 style="margin:0; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:30px; line-height:1.2">{g.title}</h3>
             <span style="font-size:14px; font-weight:600; color:#9C4F2B">{g.sub}</span>
           </div>
           {g.items.map((it) => (
             <div>
               {it.year && (
-                <p style="margin:0; padding:22px 0 8px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#4F5C60">{it.year} m.</p>
+                <p class="sg-year" style="margin:0; padding:22px 0 8px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#4F5C60">{it.year} m.</p>
               )}
               {it.r && (
-                <div style="display:flex; flex-wrap:wrap; gap:8px 24px; padding:16px 0; border-bottom:1px solid #D9D2C0">
-                  <div style="flex:0 0 52px; font-family:'Newsreader',Georgia,serif; font-size:24px; line-height:1.2; color:#9C4F2B">{it.r.num}</div>
-                  <div style="flex:1 1 300px; min-width:0">
+                <div class="sg-row" style="display:flex; flex-wrap:wrap; gap:8px 24px; padding:16px 0; border-bottom:1px solid #D9D2C0">
+                  <div class="sg-num" style="flex:0 0 52px; font-family:'Newsreader',Georgia,serif; font-size:24px; line-height:1.2; color:#9C4F2B">{it.r.num}</div>
+                  <div class="sg-body" style="flex:1 1 300px; min-width:0">
                     <p style="margin:0 0 4px; font-size:17px; font-weight:600; line-height:1.4; color:#1E2B2F">{it.r.seminar}</p>
                     <p style="margin:0; font-size:15px; line-height:1.5; color:#4F5C60">{it.r.leaders}</p>
                   </div>
-                  <div style={`flex:0 1 230px; min-width:160px; font-size:15px; line-height:1.5; font-weight:600; color:${it.past ? '#5C686B' : '#1E2B2F'}`}>{fmtRange(it.r.start_date, it.r.end_date, it.r.time)}<br /><span style="font-weight:400; color:#4F5C60">{it.r.note}</span></div>
+                  <div class="sg-date" style={`flex:0 1 230px; min-width:160px; font-size:15px; line-height:1.5; font-weight:600; color:${it.past ? '#5C686B' : '#1E2B2F'}`}>{fmtRange(it.r.start_date, it.r.end_date, it.r.time)}<br /><span style="font-weight:400; color:#4F5C60">{it.r.note}</span></div>
                 </div>
               )}
             </div>
