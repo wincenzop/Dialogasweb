@@ -2,6 +2,45 @@
 import Base from '../layouts/Base.astro';
 import helmet from '../styles/skaitiniai.helmet.html?raw';
 
+// Podcast "All Gestalt" – read from the Buzzsprout RSS feed at every build (the site rebuilds automatically).
+type Ep = { title: string; date: Date; duration: string; desc: string; audio: string; page: string };
+const FEED = import.meta.env.PODCAST_FEED || 'https://rss.buzzsprout.com/2323222.rss';
+const FALLBACK: { first: Ep; last: Ep } = {
+  first: { title: 'Episode 1: What is Gestalt Therapy?', date: new Date('2024-02-29T07:00:00Z'), duration: '40 min.', desc: '', audio: 'https://www.buzzsprout.com/2323222/episodes/14599420-episode-1-what-is-gestalt-therapy.mp3', page: 'https://allgestalt.buzzsprout.com/2323222/episodes/14599420-episode-1-what-is-gestalt-therapy' },
+  last: { title: 'Introducing Gestalt Learning Lab', date: new Date('2026-11-28T05:00:00Z'), duration: '2 min.', desc: 'A promotion for the Gestalt Learning Lab, featuring faculty from Gestalt Associates Training, Los Angeles and hosted by WeGestalt.', audio: 'https://www.buzzsprout.com/2323222/episodes/20192278-introducing-gestalt-learning-lab.mp3', page: 'https://allgestalt.buzzsprout.com/2323222/episodes/20192278-introducing-gestalt-learning-lab' },
+};
+const clean = (v: string) => v.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const tag = (x: string, t: string) => { const m = x.match(new RegExp('<' + t + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + t + '>')); return m ? m[1] : ''; };
+const fmtDur = (d: string) => { if (!d) return ''; const p = d.split(':').map(Number); const sec = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0]; return Number.isFinite(sec) && sec > 0 ? Math.max(1, Math.round(sec / 60)) + ' min.' : ''; };
+async function loadEpisodes(): Promise<{ first: Ep; last: Ep }> {
+  try {
+    const res = await fetch(FEED, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error('feed ' + res.status);
+    const xml = await res.text();
+    const eps: Ep[] = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+      const x = m[1];
+      const audio = (x.match(/<enclosure[^>]*url="([^"]+)"/) || [])[1] || '';
+      const d = clean(tag(x, 'description'));
+      return {
+        title: clean(tag(x, 'title')),
+        date: new Date(clean(tag(x, 'pubDate'))),
+        duration: fmtDur(clean(tag(x, 'itunes:duration'))),
+        desc: d.length > 280 ? d.slice(0, 277).replace(/\s+\S*$/, '') + '…' : d,
+        audio,
+        page: audio.replace('https://www.buzzsprout.com/', 'https://allgestalt.buzzsprout.com/').replace(/\.mp3.*$/, ''),
+      };
+    }).filter((e) => e.title && e.audio && !isNaN(e.date.getTime()));
+    if (!eps.length) throw new Error('no episodes');
+    eps.sort((a, b) => a.date.getTime() - b.date.getTime());
+    return { first: eps[0], last: eps[eps.length - 1] };
+  } catch (e) {
+    console.warn('Podcast feed unavailable, using fallback:', e);
+    return FALLBACK;
+  }
+}
+const { first, last } = await loadEpisodes();
+const fmtDate = (d: Date) => d.toLocaleDateString('lt-LT', { year: 'numeric', month: 'long', day: 'numeric' });
+const cards = [{ label: 'Pirmasis epizodas', ep: first }, { label: 'Naujausias epizodas', ep: last }];
 ---
 <Base title="Dialogas – skaitiniai">
 <Fragment slot="head" set:html={helmet} />
@@ -69,6 +108,29 @@ import helmet from '../styles/skaitiniai.helmet.html?raw';
         </div>
       </article>
     <div style="border-top:1px solid #CFC7B2"></div>
+  </section>
+
+  <section style="max-width:1200px; margin:0 auto; padding:0 40px 96px; box-sizing:border-box">
+    <div style="border-top:1px solid #1E2B2F; padding-top:32px; margin-bottom:32px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 32px">
+      <div>
+        <p style="margin:0 0 12px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:#9C4F2B">Podkastas</p>
+        <h2 style="margin:0; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:34px; line-height:1.2">All Gestalt</h2>
+      </div>
+      <a href="https://allgestalt.buzzsprout.com/2323222/episodes" target="_blank" rel="noopener" style="font-size:15px; font-weight:600">Visi epizodai →</a>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:28px">
+      {cards.map(({ label, ep }) => (
+        <article style="flex:1 1 420px; min-width:0; background:#FBF9F3; border:1px solid #E2DBC8; padding:28px; display:flex; flex-direction:column; gap:14px">
+          <p style="margin:0; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; color:#2F5560">{label}</p>
+          <h3 style="margin:0; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:26px; line-height:1.25">{ep.title}</h3>
+          <p style="margin:0; font-size:14px; color:#4F5C60">{fmtDate(ep.date)}{ep.duration ? ' · ' + ep.duration : ''}</p>
+          {ep.desc && <p style="margin:0; font-size:15px; line-height:1.65; color:#2E3B3F">{ep.desc}</p>}
+          <audio controls preload="none" src={ep.audio} style="width:100%; margin-top:4px"></audio>
+          <a href={ep.page} target="_blank" rel="noopener" style="align-self:flex-start; display:inline-flex; background:#2F5560; color:#F5F1E8; padding:10px 18px; font-weight:600; font-size:14px; text-decoration:none">Atidaryti Buzzsprout</a>
+        </article>
+      ))}
+    </div>
+    <p style="margin:20px 0 0; font-size:13px; color:#6B777A">Epizodai anglų kalba. Atnaujinama automatiškai iš allgestalt.buzzsprout.com.</p>
   </section>
 
   <footer id="kontaktai" style="background:#1E2B2F; color:#F5F1E8">
