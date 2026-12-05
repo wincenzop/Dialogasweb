@@ -42,7 +42,7 @@ const { first, last } = await loadEpisodes();
 const fmtDate = (d: Date) => d.toLocaleDateString('lt-LT', { year: 'numeric', month: 'long', day: 'numeric' });
 const cards = [{ label: 'Pirmasis epizodas', ep: first }, { label: 'Naujausias epizodas', ep: last }];
 ---
-<Base title="Dialogas – skaitiniai">
+<Base title="Skaitiniai ir podkastas – Dialogas" description="Straipsniai ir pokalbiai apie geštaltinę psichoterapiją: Beisser, Resnick, interviu su instituto įkūrėjais ir podkastas All Gestalt.">
 <Fragment slot="head" set:html={helmet} />
 
 

@@ -5,8 +5,21 @@ import { getNews } from '../lib/sheet';
 const news = await getNews();
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const paras = (t: string) => t.split(/\n+/).filter(Boolean).map((l) => esc(l).replace(/^([^:]{2,20}):\s/, '<strong style="color:#EEF2F0">$1:</strong> ').replace(/([\w.+-]+@[\w-]+\.[\w.-]+)/g, '<a href="mailto:$1" style="color:#E8B79A">$1</a>'));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'Geštaltinės psichoterapijos institutas Dialogas',
+  legalName: 'MB Geštaltinės psichoterapijos institutas DIALOGAS',
+  url: 'https://dialogas.net/',
+  logo: 'https://dialogas.net/icon-512.png',
+  image: 'https://dialogas.net/og.png',
+  email: 'info@dialogas.net',
+  description: 'Geštaltinės psichoterapijos podiplominės studijos, seminarai ir konsultacijos Vilniuje.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Vilnius', addressCountry: 'LT' },
+  areaServed: 'Vilnius',
+};
 ---
-<Base title="Dialogas – pradžia">
+<Base title="Dialogas – geštaltinės psichoterapijos institutas Vilniuje" description="Geštaltinės psichoterapijos institutas Dialogas Vilniuje: podiplominės studijos, seminarai, instituto absolventų konsultacijos ir skaitiniai apie geštaltinę psichoterapiją." schema={schema}>
 <Fragment slot="head" set:html={helmet} />
 
 
