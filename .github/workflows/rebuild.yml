@@ -6,6 +6,12 @@ on:
 jobs:
   trigger:
     runs-on: ubuntu-latest
+    env:
+      HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK || secrets.NETLIFY_BUILD_HOOK }}
     steps:
-      # Add NETLIFY_BUILD_HOOK (or VERCEL_DEPLOY_HOOK) in repo Settings -> Secrets
-      - run: curl -fsS -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
+      # Vercel: Project Settings -> Git -> Deploy Hooks -> create hook for branch "main",
+      # then save its URL as repo secret VERCEL_DEPLOY_HOOK (Settings -> Secrets and variables -> Actions).
+      - name: Trigger rebuild
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::Secret VERCEL_DEPLOY_HOOK is not set"; exit 1; fi
+          curl -fsS -X POST "$HOOK"

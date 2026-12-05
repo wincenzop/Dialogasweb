@@ -14,5 +14,5 @@ No client data in the sheet (it's public).
 
 ## Deploy
 1. Push to GitHub, import in Netlify/Vercel, add the 2 env vars.
-2. Create a build hook; save it as repo secret `NETLIFY_BUILD_HOOK` → hourly rebuild via `.github/workflows/rebuild.yml`.
+2. Vercel: Project Settings → Git → Deploy Hooks (branch main); save its URL as repo secret `VERCEL_DEPLOY_HOOK` → hourly rebuild via `.github/workflows/rebuild.yml`.
 3. Remove `noindex` in `src/layouts/Base.astro` before launch.
