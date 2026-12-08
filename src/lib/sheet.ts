@@ -42,6 +42,10 @@ export async function getNews(): Promise<News[]> {
   return rows
     .filter((r) => (r.active ?? '').toUpperCase() === 'TRUE')
     .filter((r) => (!r.start_date || r.start_date <= today) && (!r.end_date || r.end_date >= today))
+    // newest first: by start_date desc; same/missing date → lower row in sheet first
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => (b.r.start_date || '').localeCompare(a.r.start_date || '') || b.i - a.i)
+    .map(({ r }) => r)
     .map((r) => ({ ...r, image_url: driveImage(r.image_url ?? ''), link: driveLink(r.link ?? ''), link2: driveLink(r.link2 ?? '') })) as unknown as News[];
 }
 
