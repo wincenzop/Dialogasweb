@@ -1,0 +1,45 @@
+:root {
+  --ink: #1E2B2F;
+  --bg: #EEF2F0;
+  --teal: #2F5560;
+  --ink-soft: #2E3B3F;
+  --clay: #9C4F2B;
+  --clay-light: #E8B79A;
+  --tint-2: #C2CDCB;
+  --muted: #4F5C60;
+  --on-dark: #C9D2D4;
+  --on-dark-muted: #A9B6B9;
+  --tint-1: #CFD9D6;
+  --white: #FFFFFF;
+  --tint-3: #E1E8E6;
+  --dark-2: #33454A;
+  --on-teal: #D8E2E3;
+  --teal-light: #7FA0A6;
+  --line: #D3DCDA;
+  --card: #F7F9F8;
+  --on-teal-strong: #EDF2F3;
+  --bg-soft: #EAEFED;
+  --grey-green: #6F8582;
+  --muted-2: #5C686B;
+  --teal-dark: #244650;
+  --overlay: rgba(14,30,36,0.62);
+  --shadow: rgba(0,0,0,0.25);
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-head: 'Newsreader', Georgia, serif;
+}
+
+html, body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* keyboard focus: instant ring in the text's own colour */
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* press feedback */
+a:active, button:active { opacity: 0.8; }
+@media (prefers-reduced-motion: no-preference) {
+  a[style*="padding"], button { transition: transform 0.1s ease-out, opacity 0.1s ease-out; }
+  a[style*="padding"]:active, button:active { transform: translateY(1px); }
+  .arr { transition: transform 0.15s ease-out; }
+  a:hover .arr { transform: translateX(3px); }
+}
+.arr { display: inline-block; margin-left: 0.4em; }

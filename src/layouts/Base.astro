@@ -1,5 +1,6 @@
 ---
 import fontsCss from '../styles/fonts.css?raw';
+import globalCss from '../styles/global.css?raw';
 const { title = 'Dialogas', description = '', image = '/og.png', schema = null } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -34,6 +35,7 @@ const ogImage = new URL(image, Astro.site).href;
     <link rel="preload" href="/fonts/newsreader-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontsCss}></style>
+    <style is:inline set:html={globalCss}></style>
     <slot name="head" />
   </head>
   <body>
