@@ -29,7 +29,6 @@
 }
 
 html, body { overflow-x: clip; }
-h1, h2, h3 { text-wrap: balance; }
 
 /* keyboard focus: instant ring in the text's own colour */
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
