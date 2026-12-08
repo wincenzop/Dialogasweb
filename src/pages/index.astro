@@ -18,6 +18,9 @@ const schema = {
   address: { '@type': 'PostalAddress', addressLocality: 'Vilnius', addressCountry: 'LT' },
   areaServed: 'Vilnius',
 };
+import { POS, raw } from '../lib/consultants';
+const konsPool = raw.filter((r) => r.photo).map((r) => ({ name: r.name, photo: r.photo!, pos: POS[r.name] || '50% 18%' }));
+const konsPick = konsPool.slice(0, 3);
 ---
 <Base title="Dialogas – geštaltinės psichoterapijos institutas Vilniuje" description="Geštaltinės psichoterapijos institutas Dialogas Vilniuje: podiplominės studijos, seminarai, instituto absolventų konsultacijos ir skaitiniai apie geštaltinę psichoterapiją." schema={schema}>
 <Fragment slot="head" set:html={helmet} />
@@ -133,11 +136,19 @@ const schema = {
     <div style="display:flex; flex-wrap:wrap; gap:32px">
 
       <a href="/apie-mus/" style="flex:1 1 320px; min-width:0; color:#1E2B2F; display:block">
-        <div style="display:flex; gap:4px; height:300px">
-          <div style="flex:1; position:relative; background:#CFD9D6; overflow:hidden"><img loading="lazy" decoding="async" src="/images/91b4c7719e238ddbc017a362846c274f.webp" alt="Vitalija Lepeškienė" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#C2CDCB; overflow:hidden"><img loading="lazy" decoding="async" src="/images/1a4e3486f3f0a952ca6ad9622e3d254e.webp" alt="Viktoras Keturakis" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
-          <div style="flex:1; position:relative; background:#CFD9D6; overflow:hidden"><img loading="lazy" decoding="async" src="/images/503a76e90d1c1a6a2723a991ae4b4b1f.webp" alt="Anna Tanalska-Dulęba" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover"></div>
+        <div class="kons-photos" style="display:flex; gap:4px; height:300px">
+          {konsPick.map((p, i) => (
+            <div style={`flex:1; position:relative; background:${i % 2 ? '#C2CDCB' : '#CFD9D6'}; overflow:hidden`}><img loading="lazy" decoding="async" src={p.photo} alt={p.name} style={`position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; object-position:${p.pos}`}></div>
+          ))}
         </div>
+        <script is:inline define:vars={{ konsPool }}>
+          (() => {
+            const imgs = document.querySelectorAll('.kons-photos img');
+            const pool = konsPool.slice();
+            for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+            imgs.forEach((img, i) => { const p = pool[i]; img.src = p.photo; img.alt = p.name; img.style.objectPosition = p.pos; });
+          })();
+        </script>
         <h3 style="margin:24px 0 10px; font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:28px">Apie mus</h3>
         <p style="margin:0 0 14px; font-size:15.5px; line-height:1.65; color:#4F5C60">Instituto dalininkai: Vitalija Lepeškienė, Viktoras Keturakis ir Anna Tanalska-Dulęba. Partneris – GATLA.</p>
         <span style="font-weight:600; font-size:15px; color:#9C4F2B">Susipažinti →</span>
