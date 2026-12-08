@@ -28,12 +28,21 @@ export async function getSchedule(): Promise<Slot[]> {
   return (await load(import.meta.env.SCHEDULE_CSV_URL ?? process.env.SCHEDULE_CSV_URL, 'schedule.csv')) as unknown as Slot[];
 }
 
+/** Extract Google Drive file id from share links (file/d/ID/..., open?id=ID, uc?id=ID). */
+function driveId(url: string): string | null {
+  if (!/drive\.google\.com|docs\.google\.com/.test(url)) return null;
+  return url.match(/\/d\/([\w-]{20,})/)?.[1] ?? url.match(/[?&]id=([\w-]{20,})/)?.[1] ?? null;
+}
+const driveImage = (u: string) => { const id = driveId(u); return id ? `https://lh3.googleusercontent.com/d/${id}=w1600` : u; };
+const driveLink = (u: string) => { const id = driveId(u); return id && !/\/(document|spreadsheets|presentation)\//.test(u) ? `https://drive.google.com/file/d/${id}/view` : u; };
+
 export async function getNews(): Promise<News[]> {
   const rows = await load(import.meta.env.NEWS_CSV_URL ?? process.env.NEWS_CSV_URL, 'news.csv');
   const today = new Date().toISOString().slice(0, 10);
   return rows
     .filter((r) => (r.active ?? '').toUpperCase() === 'TRUE')
-    .filter((r) => (!r.start_date || r.start_date <= today) && (!r.end_date || r.end_date >= today)) as unknown as News[];
+    .filter((r) => (!r.start_date || r.start_date <= today) && (!r.end_date || r.end_date >= today))
+    .map((r) => ({ ...r, image_url: driveImage(r.image_url ?? ''), link: driveLink(r.link ?? ''), link2: driveLink(r.link2 ?? '') })) as unknown as News[];
 }
 
 const MONTHS = ['Sausio', 'Vasario', 'Kovo', 'Balandžio', 'Gegužės', 'Birželio', 'Liepos', 'Rugpjūčio', 'Rugsėjo', 'Spalio', 'Lapkričio', 'Gruodžio'];
