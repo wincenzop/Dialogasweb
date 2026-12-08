@@ -48,4 +48,9 @@ summary::-webkit-details-marker{display:none}
   .nav-burger{display:block !important}
   header img{height:50px !important}
 }
+@media (max-width:760px){
+  /* news photos: show the whole picture on phones, no side crop */
+  .news-img{min-height:0 !important}
+  .news-img img{position:static !important;display:block;height:auto !important}
+}
 </style>
