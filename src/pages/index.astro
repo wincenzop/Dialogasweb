@@ -18,8 +18,8 @@ const schema = {
   address: { '@type': 'PostalAddress', addressLocality: 'Vilnius', addressCountry: 'LT' },
   areaServed: 'Vilnius',
 };
-import { POS, raw } from '../lib/consultants';
-const konsPool = raw.filter((r) => r.photo).map((r) => ({ name: r.name, photo: r.photo!, pos: POS[r.name] || '50% 18%' }));
+import { raw, facePos } from '../lib/consultants';
+const konsPool = raw.filter((r) => r.photo).map((r) => ({ name: r.name, photo: r.photo!, pos: facePos(r.name, 120, 300) }));
 const konsPick = konsPool.slice(0, 3);
 ---
 <Base title="Dialogas – geštaltinės psichoterapijos institutas Vilniuje" description="Geštaltinės psichoterapijos institutas Dialogas Vilniuje: podiplominės studijos, seminarai, instituto absolventų konsultacijos ir skaitiniai apie geštaltinę psichoterapiją." schema={schema}>

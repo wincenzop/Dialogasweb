@@ -16,3 +16,26 @@ export const raw: { name: string; photo?: string; text: string; where: string; e
   { name: 'Eglė Lukinaitė-Vaičiurgienė', photo: I('79a73a083e7659d265535d55371866ac'), text: 'Kviečiu kreiptis individualiai psichoterapijai Vilniuje ir nuotoliu.', where: '', email: 'info@rysyje.lt', phone: '+370 684 09704' },
   { name: 'Greta Girdenė', photo: I('d8196a64fdea0f05f93531b3c866f609'), text: 'Susitikime individualiai psichoterapijai Vilniuje, gyvai ir nuotoliu.', where: '', email: 'greta.girdene@outlook.com', phone: '+370 618 38945' },
 ];
+
+/** Face centre (fraction of image width/height, auto-detected) and image size. */
+export const FACE: Record<string, [number, number, number, number]> = {
+  'Akvilė Stunžėnaitė': [0.46, 0.39, 720, 480], 'Severija Tarailienė': [0.64, 0.22, 720, 1081], 'Vincas Latakas': [0.40, 0.32, 720, 959],
+  'Elona Berniūnienė': [0.45, 0.39, 720, 480], 'Svetlana Volujevič': [0.50, 0.41, 720, 960], 'Aušra Stumbrytė': [0.51, 0.47, 252, 355],
+  'Eglė Varevičiūtė': [0.61, 0.33, 720, 1080], 'Justina Petronė': [0.49, 0.30, 252, 377], 'Violeta Katilienė': [0.44, 0.36, 252, 377],
+  'Gintė Jasienė': [0.54, 0.44, 720, 591], 'Augustas Čičelis': [0.60, 0.33, 720, 480], 'Tomas Knabikas': [0.54, 0.44, 720, 481],
+  'Eglė Lukinaitė-Vaičiurgienė': [0.54, 0.47, 720, 1001], 'Greta Girdenė': [0.49, 0.27, 720, 1110],
+};
+
+/** object-position that puts the face in the centre of a box of the given width/height (object-fit: cover). */
+export function facePos(name: string, boxW: number, boxH: number, fallback = '50% 18%'): string {
+  const f = FACE[name];
+  if (!f) return fallback;
+  const [cx, cy, w, h] = f;
+  const s = Math.max(boxW / w, boxH / h);
+  const axis = (c: number, size: number, box: number) => {
+    const extra = size * s - box;
+    if (extra < 1) return 50;
+    return Math.round(Math.min(1, Math.max(0, (c * size * s - box / 2) / extra)) * 100);
+  };
+  return `${axis(cx, w, boxW)}% ${axis(cy, h, boxH)}%`;
+}
