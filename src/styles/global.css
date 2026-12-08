@@ -29,6 +29,7 @@
 }
 
 html, body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
 
 /* keyboard focus: instant ring in the text's own colour */
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -38,7 +39,4 @@ a:active, button:active { opacity: 0.8; }
 @media (prefers-reduced-motion: no-preference) {
   a[style*="padding"], button { transition: transform 0.1s ease-out, opacity 0.1s ease-out; }
   a[style*="padding"]:active, button:active { transform: translateY(1px); }
-  .arr { transition: transform 0.15s ease-out; }
-  a:hover .arr { transform: translateX(3px); }
 }
-.arr { display: inline-block; margin-left: 0.4em; }
