@@ -273,5 +273,18 @@ const konsPick = konsPool.slice(0, 3);
   document.getElementById('news-prev')?.addEventListener('click', () => show(cur - 1));
   document.getElementById('news-next')?.addEventListener('click', () => show(cur + 1));
   dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+
+  // autoplay: every 8 s; paused while hovered/focused, off-screen or tab hidden; stops after manual use; off for reduced motion
+  const box = document.getElementById('news-prev')?.closest('section');
+  if (box && slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let paused = false, visible = true, stopped = false;
+    box.addEventListener('mouseenter', () => (paused = true));
+    box.addEventListener('mouseleave', () => (paused = false));
+    box.addEventListener('focusin', () => (paused = true));
+    box.addEventListener('focusout', () => (paused = false));
+    box.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('button')) stopped = true; });
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.3 }).observe(box);
+    setInterval(() => { if (!paused && visible && !stopped && !document.hidden) show(cur + 1); }, 8000);
+  }
 </script>
 </Base>
