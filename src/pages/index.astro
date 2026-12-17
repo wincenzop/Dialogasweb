@@ -106,8 +106,8 @@ const konsPick = konsPool.slice(0, 3);
               {paras(n.text).map((p) => <p style="margin:0 0 10px; font-size:16px; line-height:1.7; color:var(--on-teal)" set:html={p} />)}
               {(n.link || n.link2) && (
                 <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:18px">
-                  {n.link && <a href={n.link} style="background:var(--bg); color:var(--teal); padding:14px 26px; font-weight:600; font-size:15px">{n.link_label || 'Plačiau'}</a>}
-                  {n.link2 && <a href={n.link2} style="border:1.5px solid var(--bg); color:var(--bg); padding:12.5px 26px; font-weight:600; font-size:15px">{n.link2_label || 'Plačiau'}</a>}
+                  {n.link && <a href={n.link} target="_blank" rel="noopener" style="background:var(--bg); color:var(--teal); padding:14px 26px; font-weight:600; font-size:15px">{n.link_label || 'Plačiau'}</a>}
+                  {n.link2 && <a href={n.link2} target="_blank" rel="noopener" style="border:1.5px solid var(--bg); color:var(--bg); padding:12.5px 26px; font-weight:600; font-size:15px">{n.link2_label || 'Plačiau'}</a>}
                 </div>
               )}
             </div>
