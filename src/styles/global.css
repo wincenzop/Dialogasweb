@@ -40,3 +40,5 @@ a:active, button:active { opacity: 0.8; }
   a[style*="padding"], button { transition: transform 0.1s ease-out, opacity 0.1s ease-out; }
   a[style*="padding"]:active, button:active { transform: translateY(1px); }
 }
+
+strong, b { font-weight: 600; }
